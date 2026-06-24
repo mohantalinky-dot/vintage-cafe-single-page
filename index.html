@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A warm vintage café single-page website with menu, gallery and table reservation form." />
+  <title>Rosewood Café | Vintage Coffee House</title>
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Rosewood Café home">
+        <span class="brand-mark">☕</span>
+        <span>Rosewood Café</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reservation">Reserve</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Freshly brewed · Since 1987</p>
+        <h1 id="hero-title">A cozy vintage café for slow mornings and sweet conversations.</h1>
+        <p class="hero-text">
+          Step into warm lights, old-world charm, handcrafted coffee and bakery treats made to make every visit feel special.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#reservation">Reserve a Table</a>
+          <a class="btn btn-secondary" href="#menu">Explore Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro section-wrap" aria-label="Cafe highlights">
+      <article>
+        <span class="icon">☕</span>
+        <h2>Handcrafted Coffee</h2>
+        <p>Small-batch beans, rich aroma and barista-crafted cups for every mood.</p>
+      </article>
+      <article>
+        <span class="icon">🥐</span>
+        <h2>Fresh Bakes</h2>
+        <p>Buttery croissants, cakes and warm breads baked throughout the day.</p>
+      </article>
+      <article>
+        <span class="icon">🕯️</span>
+        <h2>Vintage Comfort</h2>
+        <p>Wooden textures, mellow lighting and a peaceful corner for everyone.</p>
+      </article>
+    </section>
+
+    <section class="section-wrap" id="menu" aria-labelledby="menu-title">
+      <div class="section-heading">
+        <p class="eyebrow">Our favourites</p>
+        <h2 id="menu-title">Digital Menu</h2>
+        <p>Browse our popular café picks. Every card includes photo, description and price.</p>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section class="section-wrap gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <p class="eyebrow">Moments inside</p>
+        <h2 id="gallery-title">Vintage Gallery</h2>
+        <p>Tap any image to enlarge it in a simple lightbox view.</p>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="reservation section-wrap" id="reservation" aria-labelledby="reservation-title">
+      <div class="reservation-card">
+        <div class="reservation-copy">
+          <p class="eyebrow">Plan your visit</p>
+          <h2 id="reservation-title">Reserve a Table</h2>
+          <p>
+            Share your details and preferred date/time. This demo stores reservations in browser localStorage and can be connected to Formspree, Netlify Forms or EmailJS for live submissions.
+          </p>
+          <ul class="reservation-notes">
+            <li>Instant front-end validation</li>
+            <li>LocalStorage backup for demo review</li>
+            <li>Ready for email endpoint integration</li>
+          </ul>
+        </div>
+
+        <form class="booking-form" id="reservationForm" novalidate>
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required minlength="2" />
+            <small class="error-message"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="contact">Email or phone</label>
+            <input id="contact" name="contact" type="text" placeholder="you@example.com / +91 98765 43210" autocomplete="email" required />
+            <small class="error-message"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="partySize">Party size</label>
+              <input id="partySize" name="partySize" type="number" min="1" max="20" placeholder="2" required />
+              <small class="error-message"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="dateTime">Date & time</label>
+              <input id="dateTime" name="dateTime" type="datetime-local" required />
+              <small class="error-message"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Special request <span>(optional)</span></label>
+            <textarea id="message" name="message" rows="4" placeholder="Window seat, birthday setup, high chair..."></textarea>
+          </div>
+
+          <button class="btn btn-primary form-btn" type="submit">Submit Reservation</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <h2>Rosewood Café</h2>
+      <p>Warm coffee, cozy corners and vintage memories.</p>
+    </div>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Image preview">
+    <button class="lightbox-close" type="button" aria-label="Close image preview">×</button>
+    <img src="" alt="" id="lightboxImage" />
+    <p id="lightboxCaption"></p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
